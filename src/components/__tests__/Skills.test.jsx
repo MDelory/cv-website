@@ -30,7 +30,7 @@ describe('Skills component', () => {
       fireEvent.mouseEnter(card);
       expect(card.style.transform).toBe('translateY(-5px)');
       fireEvent.mouseLeave(card);
-      expect(card.style.transform).toBe('translateY(0)');
+      expect(card.style.transform).toBe('translateY(0px)');
     }
   });
 });

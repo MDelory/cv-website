@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../sort-arrow-sprite.png);
@@ -19,34 +20,44 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../index.html">All files</a> / <a href="index.html">src/components</a> PDFTemplate.jsx</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>23/23</span>
+                <span class='fraction'>26/26</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">96.87% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>22/22</span>
+                <span class='fraction'>31/32</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>11/11</span>
+                <span class='fraction'>12/12</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>21/21</span>
+                <span class='fraction'>24/24</span>
             </div>
         
             
@@ -321,7 +332,52 @@
 <a name='L256'></a><a href='#L256'>256</a>
 <a name='L257'></a><a href='#L257'>257</a>
 <a name='L258'></a><a href='#L258'>258</a>
-<a name='L259'></a><a href='#L259'>259</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L259'></a><a href='#L259'>259</a>
+<a name='L260'></a><a href='#L260'>260</a>
+<a name='L261'></a><a href='#L261'>261</a>
+<a name='L262'></a><a href='#L262'>262</a>
+<a name='L263'></a><a href='#L263'>263</a>
+<a name='L264'></a><a href='#L264'>264</a>
+<a name='L265'></a><a href='#L265'>265</a>
+<a name='L266'></a><a href='#L266'>266</a>
+<a name='L267'></a><a href='#L267'>267</a>
+<a name='L268'></a><a href='#L268'>268</a>
+<a name='L269'></a><a href='#L269'>269</a>
+<a name='L270'></a><a href='#L270'>270</a>
+<a name='L271'></a><a href='#L271'>271</a>
+<a name='L272'></a><a href='#L272'>272</a>
+<a name='L273'></a><a href='#L273'>273</a>
+<a name='L274'></a><a href='#L274'>274</a>
+<a name='L275'></a><a href='#L275'>275</a>
+<a name='L276'></a><a href='#L276'>276</a>
+<a name='L277'></a><a href='#L277'>277</a>
+<a name='L278'></a><a href='#L278'>278</a>
+<a name='L279'></a><a href='#L279'>279</a>
+<a name='L280'></a><a href='#L280'>280</a>
+<a name='L281'></a><a href='#L281'>281</a>
+<a name='L282'></a><a href='#L282'>282</a>
+<a name='L283'></a><a href='#L283'>283</a>
+<a name='L284'></a><a href='#L284'>284</a>
+<a name='L285'></a><a href='#L285'>285</a>
+<a name='L286'></a><a href='#L286'>286</a>
+<a name='L287'></a><a href='#L287'>287</a>
+<a name='L288'></a><a href='#L288'>288</a>
+<a name='L289'></a><a href='#L289'>289</a>
+<a name='L290'></a><a href='#L290'>290</a>
+<a name='L291'></a><a href='#L291'>291</a>
+<a name='L292'></a><a href='#L292'>292</a>
+<a name='L293'></a><a href='#L293'>293</a>
+<a name='L294'></a><a href='#L294'>294</a>
+<a name='L295'></a><a href='#L295'>295</a>
+<a name='L296'></a><a href='#L296'>296</a>
+<a name='L297'></a><a href='#L297'>297</a>
+<a name='L298'></a><a href='#L298'>298</a>
+<a name='L299'></a><a href='#L299'>299</a>
+<a name='L300'></a><a href='#L300'>300</a>
+<a name='L301'></a><a href='#L301'>301</a>
+<a name='L302'></a><a href='#L302'>302</a>
+<a name='L303'></a><a href='#L303'>303</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -369,6 +425,55 @@
 <span class="cline-any cline-yes">36x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">101x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -449,25 +554,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">96x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">26x</span>
-<span class="cline-any cline-yes">26x</span>
-<span class="cline-any cline-yes">26x</span>
-<span class="cline-any cline-yes">26x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-yes">111x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -483,7 +570,20 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">96x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -578,7 +678,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from 'react';
 import { personalInfo, getAge, profileSummary, skillCategories, experiences, education, hobbies, sideProjects } from '../data/cvData';
 import { calculateDuration, sortByStartDateDesc } from '../utils/dateUtils';
@@ -586,9 +685,10 @@ import profileImg from '../assets/person_cutout.png';
 &nbsp;
 &nbsp;
 /**
- * PDFTemplate - Template du CV exportable en PDF (A4).
+ * PDFTemplate - Template du CV exportable en PDF (A4, multi-pages lisible).
  * Consomme à 100% les données dynamiques de cvData.js et dateUtils.
- * Toujours répercuté automatiquement lors des mises à jour du site.
+ * Chaque bloc majeur porte l'attribut `data-pdf-block` pour permettre une
+ * pagination intelligente sans couper de ligne ou de section entre deux pages.
  */
 const PDFTemplate = () =&gt; {
     const age = getAge();
@@ -608,7 +708,7 @@ const PDFTemplate = () =&gt; {
 &nbsp;
     const H = {
         section: {
-            fontSize: '10.5pt',
+            fontSize: '10pt',
             fontWeight: '700',
             color: C.dark,
             borderBottom: `1.5px solid ${C.border}`,
@@ -626,10 +726,53 @@ const PDFTemplate = () =&gt; {
     const stageExperiences = sortedExperiences.filter(e =&gt; e.title?.toLowerCase().includes('stagiaire'));
     const mainExperiences = sortedExperiences.filter(e =&gt; !e.title?.toLowerCase().includes('stagiaire'));
 &nbsp;
+    const renderExperienceCard = (exp, isLastMain) =&gt; {
+        const duration = calculateDuration(exp.startDate, exp.endDate || new Date());
+        const startStr = new Date(exp.startDate).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
+        const endStr = exp.endDate ? new Date(exp.endDate).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' }) : "Aujourd'hui";
+        const metaStr = exp.client ? `${exp.company} — Mission Client : ${exp.client}` : exp.company;
+&nbsp;
+        return (
+            &lt;div
+                style={{
+                    marginBottom: isLastMain ? '12px' : '10px',
+                    paddingBottom: isLastMain ? '0' : '8px',
+                    borderBottom: isLastMain ? 'none' : '1px solid #e2e8f0',
+                }}
+            &gt;
+                &lt;div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '6px' }}&gt;
+                    &lt;span style={{ fontWeight: '700', fontSize: '9.5pt', color: C.dark }}&gt;{exp.title}&lt;/span&gt;
+                    &lt;span style={{ fontSize: '8.25pt', fontWeight: '600', color: C.primary, whiteSpace: 'nowrap' }}&gt;
+                        {startStr} – {endStr} ({duration})
+                    &lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div style={{ fontSize: '8.5pt', color: C.muted, fontWeight: '600', marginTop: '1px', marginBottom: '3px' }}&gt;{metaStr}&lt;/div&gt;
+                {exp.description &amp;&amp; (
+                    &lt;div style={{ fontSize: '8.25pt', color: C.body, fontStyle: 'italic', marginBottom: '4px', lineHeight: '1.4' }}&gt;
+                        {exp.description}
+                    &lt;/div&gt;
+                )}
+                &lt;ul style={{ margin: 0, paddingLeft: '16px', fontSize: '8.5pt', color: C.body, lineHeight: '1.4' }}&gt;
+                    {exp.bullets.map((b, i) =&gt; (
+                        &lt;li key={i} style={{ marginBottom: '2px' }}&gt;{b}&lt;/li&gt;
+                    ))}
+                &lt;/ul&gt;
+                {exp.envTechnique &amp;&amp; (
+                    &lt;div style={{ fontSize: '7.75pt', color: C.primary, fontWeight: '500', marginTop: '3px', lineHeight: '1.35' }}&gt;
+                        &lt;span style={{ color: C.muted, fontWeight: '600' }}&gt;Env. Technique : &lt;/span&gt;{exp.envTechnique}
+                    &lt;/div&gt;
+                )}
+            &lt;/div&gt;
+        );
+    };
+&nbsp;
+    const [firstExperience, ...otherExperiences] = mainExperiences;
+&nbsp;
     return (
         &lt;div
             id="cv-pdf-template"
             aria-hidden="true"
+            data-pdf-footer-label={`${personalInfo.firstName} ${personalInfo.lastName} — CV`}
             style={{
                 position: 'absolute',
                 left: '-9999px',
@@ -637,22 +780,25 @@ const PDFTemplate = () =&gt; {
                 width: '794px',
                 backgroundColor: C.white,
                 color: C.text,
-                fontFamily: "Arial, Helvetica, sans-serif",
-                fontSize: '9.5pt',
-                lineHeight: '1.45',
-                padding: '32px',
+                fontFamily: 'Arial, Helvetica, sans-serif',
+                fontSize: '8.75pt',
+                lineHeight: '1.4',
+                padding: '28px 34px',
                 boxSizing: 'border-box',
             }}
         &gt;
             {/* ─── HEADER ─── */}
-            &lt;div style={{ display: 'flex', alignItems: 'center', gap: '16px', borderBottom: `2px solid ${C.primary}`, paddingBottom: '14px', marginBottom: '14px' }}&gt;
+            &lt;div
+                data-pdf-block="header"
+                style={{ display: 'flex', alignItems: 'center', gap: '16px', borderBottom: `2px solid ${C.primary}`, paddingBottom: '12px', marginBottom: '12px' }}
+            &gt;
                 {/* Photo de profil (Cadrage net et sans écrasement) */}
                 &lt;div style={{
-                    width: '80px',
-                    height: '80px',
+                    width: '76px',
+                    height: '76px',
                     borderRadius: '50%',
                     overflow: 'hidden',
-                    border: `2.5px solid ${C.primary}`,
+                    border: `2px solid ${C.primary}`,
                     flexShrink: 0,
                     backgroundColor: '#0f172a',
                     display: 'flex',
@@ -674,13 +820,13 @@ const PDFTemplate = () =&gt; {
 &nbsp;
                 {/* Identité &amp; Contact */}
                 &lt;div style={{ flex: 1 }}&gt;
-                    &lt;div style={{ fontSize: '22pt', fontWeight: '800', color: C.dark, lineHeight: 1.1 }}&gt;
+                    &lt;div style={{ fontSize: '19pt', fontWeight: '800', color: C.dark, lineHeight: 1.1 }}&gt;
                         {personalInfo.firstName} &lt;span style={{ color: C.primary }}&gt;{personalInfo.lastName.toUpperCase()}&lt;/span&gt;
                     &lt;/div&gt;
-                    &lt;div style={{ fontSize: '11pt', fontWeight: '700', color: C.primary, marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.5px' }}&gt;
+                    &lt;div style={{ fontSize: '10pt', fontWeight: '700', color: C.primary, marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.5px' }}&gt;
                         {personalInfo.title}
                     &lt;/div&gt;
-                    &lt;div style={{ fontSize: '8.5pt', color: C.muted, marginTop: '5px', display: 'flex', flexWrap: 'wrap', gap: '14px' }}&gt;
+                    &lt;div style={{ fontSize: '8.25pt', color: C.muted, marginTop: '5px', display: 'flex', flexWrap: 'wrap', gap: '8px 14px' }}&gt;
                         &lt;span&gt;✉ {personalInfo.email}&lt;/span&gt;
                         &lt;span&gt;📍 {personalInfo.location}&lt;/span&gt;
                         &lt;span&gt;🚗 {personalInfo.mobility}&lt;/span&gt;
@@ -691,21 +837,24 @@ const PDFTemplate = () =&gt; {
             &lt;/div&gt;
 &nbsp;
             {/* ─── PROFIL PROFESSIONNEL DYNAMIQUE ─── */}
-            &lt;div style={{ backgroundColor: C.bgSoft, borderLeft: `4px solid ${C.primary}`, padding: '8px 12px', marginBottom: '14px', borderRadius: '0 4px 4px 0' }}&gt;
-                &lt;div style={{ fontWeight: '700', color: C.dark, marginBottom: '3px', fontSize: '10pt' }}&gt;PROFIL PROFESSIONNEL&lt;/div&gt;
-                &lt;div style={{ color: C.body, fontSize: '9pt', lineHeight: '1.4' }}&gt;
+            &lt;div
+                data-pdf-block="profile"
+                style={{ backgroundColor: C.bgSoft, borderLeft: `3.5px solid ${C.primary}`, padding: '8px 12px', marginBottom: '12px', borderRadius: '0 4px 4px 0' }}
+            &gt;
+                &lt;div style={{ fontWeight: '700', color: C.dark, marginBottom: '3px', fontSize: '9pt' }}&gt;PROFIL PROFESSIONNEL&lt;/div&gt;
+                &lt;div style={{ color: C.body, fontSize: '8.5pt', lineHeight: '1.45' }}&gt;
                     {profileSummary.full(age)}
                 &lt;/div&gt;
             &lt;/div&gt;
 &nbsp;
-            {/* ─── COMPÉTENCES CLEFS DYNAMIQUES ─── */}
-            &lt;div style={{ marginBottom: '14px' }}&gt;
+            {/* ─── COMPÉTENCES CLÉS DYNAMIQUES ─── */}
+            &lt;div data-pdf-block="skills" style={{ marginBottom: '14px' }}&gt;
                 &lt;div style={H.section}&gt;Compétences Techniques&lt;/div&gt;
                 &lt;div style={{ display: 'flex', gap: '10px' }}&gt;
                     {skillCategories.map((cat) =&gt; (
-                        &lt;div key={cat.id} style={{ flex: 1, backgroundColor: C.bg, padding: '8px', borderRadius: '4px' }}&gt;
-                            &lt;div style={{ fontWeight: '700', color: C.primary, fontSize: '8.5pt', marginBottom: '4px' }}&gt;{cat.pdfLabel}&lt;/div&gt;
-                            &lt;ul style={{ margin: 0, paddingLeft: '14px', fontSize: '8pt', color: C.body }}&gt;
+                        &lt;div key={cat.id} style={{ flex: 1, backgroundColor: C.bg, padding: '8px 10px', borderRadius: '4px' }}&gt;
+                            &lt;div style={{ fontWeight: '700', color: C.primary, fontSize: '8.25pt', marginBottom: '5px' }}&gt;{cat.pdfLabel}&lt;/div&gt;
+                            &lt;ul style={{ margin: 0, paddingLeft: '14px', fontSize: '8pt', color: C.body, lineHeight: '1.4' }}&gt;
                                 {cat.skills.map((skill) =&gt; (
                                     &lt;li key={skill} style={{ marginBottom: '2px' }}&gt;{skill}&lt;/li&gt;
                                 ))}
@@ -716,57 +865,52 @@ const PDFTemplate = () =&gt; {
             &lt;/div&gt;
 &nbsp;
             {/* ─── EXPÉRIENCES PROFESSIONNELLES DYNAMIQUES ─── */}
-            &lt;div style={{ marginBottom: '14px' }}&gt;
-                &lt;div style={H.section}&gt;Expériences Professionnelles&lt;/div&gt;
+            {firstExperience &amp;&amp; (
+                &lt;div data-pdf-block={`experience-${firstExperience.id}`}&gt;
+                    &lt;div style={H.section}&gt;Expériences Professionnelles&lt;/div&gt;
+                    {renderExperienceCard(firstExperience, otherExperiences.length === 0)}
+                &lt;/div&gt;
+            )}
 &nbsp;
-                {mainExperiences.map((exp) =&gt; {
-                    const duration = calculateDuration(exp.startDate, exp.endDate || new Date());
-                    const startStr = new Date(exp.startDate).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
-                    const endStr = exp.endDate ? new Date(exp.endDate).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' }) : "Aujourd'hui";
-                    const metaStr = exp.client ? `${exp.company} — Mission Client : ${exp.client}` : exp.company;
+            {otherExperiences.map((exp, idx) =&gt; (
+                &lt;div
+                    key={exp.id}
+                    data-pdf-block={`experience-${exp.id}`}
+                    data-pdf-continuation-title="Expériences Professionnelles (suite)"
+                &gt;
+                    {renderExperienceCard(exp, idx === otherExperiences.length - 1)}
+                &lt;/div&gt;
+            ))}
 &nbsp;
-                    return (
-                        &lt;div key={exp.id} style={{ marginBottom: '8px' }}&gt;
-                            &lt;div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '4px' }}&gt;
-                                &lt;span style={{ fontWeight: '700', fontSize: '9.5pt', color: C.dark }}&gt;{exp.title}&lt;/span&gt;
-                                &lt;span style={{ fontSize: '8pt', fontWeight: '600', color: C.primary, whiteSpace: 'nowrap' }}&gt;
-                                    {startStr} – {endStr} ({duration})
-                                &lt;/span&gt;
-                            &lt;/div&gt;
-                            &lt;div style={{ fontSize: '8.5pt', color: C.muted, fontWeight: '600', marginBottom: '2px' }}&gt;{metaStr}&lt;/div&gt;
-                            {exp.description &amp;&amp; (
-                                &lt;div style={{ fontSize: '8pt', color: C.body, fontStyle: 'italic', marginBottom: '3px' }}&gt;
-                                    {exp.description}
-                                &lt;/div&gt;
-                            )}
-                            &lt;ul style={{ margin: 0, paddingLeft: '16px', fontSize: '8pt', color: C.body, lineHeight: '1.35' }}&gt;
-                                {exp.bullets.map((b, i) =&gt; (
-                                    &lt;li key={i} style={{ marginBottom: '1px' }}&gt;{b}&lt;/li&gt;
-                                ))}
-                            &lt;/ul&gt;
-                            {exp.envTechnique &amp;&amp; (
-                                &lt;div style={{ fontSize: '7.5pt', color: C.primary, fontWeight: '500', marginTop: '2px' }}&gt;
-                                    &lt;span style={{ color: C.muted, fontWeight: '600' }}&gt;Env. Technique : &lt;/span&gt;{exp.envTechnique}
-                                &lt;/div&gt;
-                            )}
-                        &lt;/div&gt;
-                    );
-                })}
-&nbsp;
-                {/* Stages en 2 colonnes en bas des expériences */}
-                {stageExperiences.length &gt; 0 &amp;&amp; (
-                    &lt;div style={{ display: 'flex', gap: '10px', marginTop: '6px', borderTop: `1px solid ${C.border}`, paddingTop: '6px' }}&gt;
+            {/* Stages en 2 colonnes en bas des expériences */}
+            {stageExperiences.length &gt; 0 &amp;&amp; (
+                &lt;div
+                    data-pdf-block="experience-stages"
+                    data-pdf-continuation-title="Expériences Professionnelles (suite)"
+                    style={{ marginBottom: '14px' }}
+                &gt;
+                    {!firstExperience &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >&lt;div style={H.section}&gt;Expériences Professionnelles&lt;/div&gt;}</span>
+                    &lt;div
+                        style={{
+                            display: 'flex',
+                            gap: '12px',
+                            backgroundColor: C.bgSoft,
+                            padding: '8px 10px',
+                            borderRadius: '4px',
+                            borderLeft: `3px solid ${C.border}`,
+                        }}
+                    &gt;
                         {stageExperiences.map((exp) =&gt; {
                             const duration = calculateDuration(exp.startDate, exp.endDate);
                             return (
                                 &lt;div key={exp.id} style={{ flex: 1 }}&gt;
-                                    &lt;div style={{ fontWeight: '700', fontSize: '8.5pt', color: C.dark }}&gt;{exp.title}&lt;/div&gt;
-                                    &lt;div style={{ fontSize: '7.5pt', color: C.muted, fontWeight: '600' }}&gt;
+                                    &lt;div style={{ fontWeight: '700', fontSize: '8.75pt', color: C.dark }}&gt;{exp.title}&lt;/div&gt;
+                                    &lt;div style={{ fontSize: '8pt', color: C.muted, fontWeight: '600', marginBottom: '2px' }}&gt;
                                         {exp.company} &amp;bull; {duration}
                                     &lt;/div&gt;
-                                    &lt;div style={{ fontSize: '7.5pt', color: C.body }}&gt;{exp.description}&lt;/div&gt;
+                                    &lt;div style={{ fontSize: '8pt', color: C.body, lineHeight: '1.35' }}&gt;{exp.description}&lt;/div&gt;
                                     {exp.envTechnique &amp;&amp; (
-                                        &lt;div style={{ fontSize: '7pt', color: C.primary, fontWeight: '500', marginTop: '1px' }}&gt;
+                                        &lt;div style={{ fontSize: '7.5pt', color: C.primary, fontWeight: '500', marginTop: '2px', lineHeight: '1.35' }}&gt;
                                             &lt;span style={{ color: C.muted, fontWeight: '600' }}&gt;Env. : &lt;/span&gt;{exp.envTechnique}
                                         &lt;/div&gt;
                                     )}
@@ -774,19 +918,19 @@ const PDFTemplate = () =&gt; {
                             );
                         })}
                     &lt;/div&gt;
-                )}
-            &lt;/div&gt;
+                &lt;/div&gt;
+            )}
 &nbsp;
             {/* ─── FORMATION DYNAMIQUE ─── */}
-            &lt;div&gt;
+            &lt;div data-pdf-block="education" style={{ marginBottom: '14px' }}&gt;
                 &lt;div style={H.section}&gt;Formation&lt;/div&gt;
-                &lt;div style={{ display: 'flex', gap: '10px' }}&gt;
+                &lt;div style={{ display: 'flex', gap: '12px' }}&gt;
                     {education.map((edu) =&gt; (
                         &lt;div key={edu.id} style={{ flex: 1 }}&gt;
-                            &lt;div style={{ fontWeight: '700', fontSize: '8.5pt', color: C.dark }}&gt;{edu.shortTitle}&lt;/div&gt;
-                            &lt;div style={{ fontSize: '7.5pt', color: C.muted }}&gt;{edu.establishment}&lt;/div&gt;
-                            &lt;div style={{ fontSize: '7.5pt', color: C.primary, fontWeight: '600' }}&gt;{edu.year}&lt;/div&gt;
-                            &lt;div style={{ fontSize: '7pt', color: C.body }}&gt;{edu.description}&lt;/div&gt;
+                            &lt;div style={{ fontWeight: '700', fontSize: '8.75pt', color: C.dark }}&gt;{edu.shortTitle}&lt;/div&gt;
+                            &lt;div style={{ fontSize: '8pt', color: C.muted, marginTop: '1px' }}&gt;{edu.establishment}&lt;/div&gt;
+                            &lt;div style={{ fontSize: '8pt', color: C.primary, fontWeight: '600', marginTop: '1px' }}&gt;{edu.year}&lt;/div&gt;
+                            &lt;div style={{ fontSize: '7.75pt', color: C.body, marginTop: '2px', lineHeight: '1.35' }}&gt;{edu.description}&lt;/div&gt;
                         &lt;/div&gt;
                     ))}
                 &lt;/div&gt;
@@ -794,21 +938,21 @@ const PDFTemplate = () =&gt; {
 &nbsp;
             {/* ─── SIDE PROJECTS DYNAMIQUES ─── */}
             {sideProjects &amp;&amp; sideProjects.length &gt; 0 &amp;&amp; (
-                &lt;div style={{ marginTop: '10px' }}&gt;
+                &lt;div data-pdf-block="side-projects" style={{ marginBottom: '14px' }}&gt;
                     &lt;div style={H.section}&gt;Projets Personnels / Side Projects&lt;/div&gt;
                     &lt;div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}&gt;
                         {sideProjects.map((project) =&gt; (
-                            &lt;div key={project.id} style={{ backgroundColor: C.bgSoft, padding: '6px 8px', borderRadius: '4px', borderLeft: `2.5px solid ${C.primary}` }}&gt;
-                                &lt;div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}&gt;
-                                    &lt;span style={{ fontWeight: '700', fontSize: '8.5pt', color: C.dark }}&gt;{project.title}&lt;/span&gt;
+                            &lt;div key={project.id} style={{ backgroundColor: C.bgSoft, padding: '7px 9px', borderRadius: '4px', borderLeft: `2.5px solid ${C.primary}` }}&gt;
+                                &lt;div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}&gt;
+                                    &lt;span style={{ fontWeight: '700', fontSize: '8.75pt', color: C.dark }}&gt;{project.title}&lt;/span&gt;
                                     {project.status &amp;&amp; (
-                                        &lt;span style={{ fontSize: '6.5pt', fontWeight: '700', color: '#b45309', backgroundColor: '#fef3c7', padding: '1px 4px', borderRadius: '3px' }}&gt;
+                                        &lt;span style={{ fontSize: '7pt', fontWeight: '700', color: '#b45309', backgroundColor: '#fef3c7', padding: '1px 4px', borderRadius: '3px', whiteSpace: 'nowrap' }}&gt;
                                             {project.status}
                                         &lt;/span&gt;
                                     )}
                                 &lt;/div&gt;
-                                &lt;div style={{ fontSize: '7.5pt', color: C.primary, fontWeight: '600' }}&gt;{project.stack}&lt;/div&gt;
-                                &lt;div style={{ fontSize: '7pt', color: C.body, lineHeight: '1.35', marginTop: '2px' }}&gt;{project.description}&lt;/div&gt;
+                                &lt;div style={{ fontSize: '7.75pt', color: C.primary, fontWeight: '600', marginTop: '1px' }}&gt;{project.stack}&lt;/div&gt;
+                                &lt;div style={{ fontSize: '8pt', color: C.body, lineHeight: '1.35', marginTop: '2px' }}&gt;{project.description}&lt;/div&gt;
                             &lt;/div&gt;
                         ))}
                     &lt;/div&gt;
@@ -817,9 +961,9 @@ const PDFTemplate = () =&gt; {
 &nbsp;
             {/* ─── LOISIRS ─── */}
             {hobbies &amp;&amp; hobbies.length &gt; 0 &amp;&amp; (
-                &lt;div style={{ marginTop: '10px' }}&gt;
+                &lt;div data-pdf-block="hobbies"&gt;
                     &lt;div style={H.section}&gt;Loisirs&lt;/div&gt;
-                    &lt;div style={{ display: 'flex', gap: '20px', fontSize: '8pt', color: C.body }}&gt;
+                    &lt;div style={{ display: 'flex', gap: '20px', fontSize: '8.5pt', color: C.body }}&gt;
                         {hobbies.map((hobby) =&gt; (
                             &lt;div key={hobby.id} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}&gt;
                                 &lt;span style={{ fontWeight: '700', color: C.primary }}&gt;•&lt;/span&gt;
@@ -836,15 +980,14 @@ const PDFTemplate = () =&gt; {
 &nbsp;
 &nbsp;
 export default PDFTemplate;
-&nbsp;
 &nbsp;</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-10-12T12:41:22.081Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-11-21T14:51:00.553Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

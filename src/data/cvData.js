@@ -16,10 +16,10 @@ export const getAge = () => calculateAge(personalInfo.birthDate);
 
 export const profileSummary = {
     short: (age) =>
-        `Développeur Senior Backend, âgé de ${age} ans, avec 10 ans d’expérience en développement logiciel. Spécialisé en Java / Spring Boot, APIs REST et architectures Microservices, j’interviens sur la conception, l’évolution et l’optimisation de services backend dans des environnements métier critiques et à fort volume. Expérience en GCP, Docker, CI/CD et bases de données SQL, avec une attention particulière portée à la qualité, la performance et la fiabilité des applications.`,
+        `Développeur Senior Backend, âgé de ${age} ans, avec 10 ans d’expérience en développement logiciel. Spécialisé en Java / Spring Boot, API REST et architectures Microservices, j’interviens sur la conception, l’évolution et l’optimisation de services backend dans des environnements métier critiques et à fort volume. Expérience en GCP, Docker, CI/CD et bases de données SQL, avec une attention particulière portée à la qualité, la performance et la fiabilité des applications.`,
 
     full: (age) =>
-        `Développeur Senior Backend, âgé de ${age} ans, avec 10 ans d’expérience en développement logiciel, dont plus de 5 ans en Java / Spring Boot. Spécialisé dans la conception et l’évolution d’APIs REST et de services Microservices, j’interviens sur des systèmes métier critiques et à fort volume, de la conception jusqu’au déploiement et au maintien en conditions opérationnelles. Expérience de Java 8 à 25, Spring Boot 3, GCP, Docker, CI/CD et des bases de données Oracle / PostgreSQL / Redis. Habitué aux problématiques de qualité logicielle, de performance, de résilience, d’observabilité et de modernisation applicative, avec une approche orientée Clean Code, DDD et tests automatisés.`
+        `Développeur Senior Backend, âgé de ${age} ans, avec 10 ans d’expérience en développement logiciel, dont plus de 5 ans en Java / Spring Boot. Spécialisé dans la conception et l’évolution d’API REST et d’architectures Microservices, j’interviens sur des systèmes métier critiques et à fort volume, de la conception jusqu’au déploiement et au maintien en condition opérationnelle. Expérience de Java 8 à 25, Spring Boot 3 & 4, GCP, Docker, CI/CD et des bases de données Oracle / PostgreSQL / Redis. Habitué aux problématiques de qualité logicielle, de performance, de résilience, d’observabilité et de modernisation applicative, avec une approche orientée Clean Code, DDD et tests automatisés.`
 };
 
 export const skillCategories = [
@@ -29,11 +29,12 @@ export const skillCategories = [
         pdfLabel: 'BACKEND & ARCHITECTURE',
         skills: [
             'Java 8 → 25',
-            'Spring Boot 3 · Spring Framework',
-            'Microservices & APIs REST',
+            'Spring Boot 3 & 4 · Spring Framework',
+            'Microservices & API REST',
             'Architecture distribuée & conception de services',
             'Clean Code · DDD · Design Patterns',
             'Tests automatisés · JUnit · Mockito · TDD',
+            'Apache Velocity (via Manhattan Proactive)'
         ]
     },
     {
@@ -44,6 +45,7 @@ export const skillCategories = [
             'PostgreSQL · Oracle',
             'Redis · Cache distribué',
             'MySQL / MariaDB',
+            'Liquibase',
             'Modélisation de données',
             'Optimisation SQL & performances',
         ]
@@ -56,6 +58,7 @@ export const skillCategories = [
             'GCP — Cloud Run · GKE · Pub/Sub',
             'GCP — IAM · Cloud Storage · Secret Manager',
             'Docker',
+            'Kafka',
             'CI/CD · GitHub Actions',
             'Datadog · Dynatrace · Supervision',
             'Sonar · Qualité & analyse statique',
@@ -68,20 +71,21 @@ export const skillCategories = [
 export const experiences = sortByStartDateDesc([
     {
         id: 'leroymerlin',
-        title: 'Développeur FullStack Senior',
+        title: 'Développeur Full Stack Senior',
         company: 'Portage salarial',
-        client: 'LeroyMerlin',
+        client: 'Leroy Merlin',
         startDate: '2026-10-01',
         endDate: '',
         description:
-            "Équipe WMS Platform — Périmètre logistique de migration des systèmes de gestion d'entrepôt vers une solution SaaS mutualisée",
+            "Équipe WMS Platform — Périmètre logistique de migration des systèmes de gestion d'entrepôt vers une solution SaaS mutualisée.",
         envTechnique:
-            'Java 25 · Spring Boot 4 · Microservices · REST · Kafka · WMS Manhattan · GCP (GKE / Pub/Sub) · Docker · PostgreSQL · Vue.js · CI/CD · Sonar · Datadog · Debezium',
+            'Java 25 · Spring Boot 4 · Microservices · REST · Kafka · WMS Manhattan · GCP (GKE / Pub/Sub) · Docker · PostgreSQL · Liquibase · Vue.js · CI/CD · Sonar · Datadog · Debezium',
         bullets: [
-            "Conception et développement d'une plateforme de flux backend pour la gestion d'entrepôts (WMS)",
-            "Développement et maintien d'une plateforme Front de monitoring (Vue.js)",
-            "Déploiement et exploitation Microservices sur GCP (GKE) avec conteneurisation Docker et gestion événementielle (Kafka / Pub/Sub).",
-            "Optimisation des accès données PostgreSQL (requêtes, indexation) et suivi des performances via Datadog.",
+            "Conception et développement d'une plateforme de flux backend pour la gestion d'entrepôts (WMS).",
+            "Développement et maintien d'une plateforme front-end de monitoring (Vue.js).",
+            "Déploiement et exploitation de microservices sur GCP (GKE) avec conteneurisation Docker et gestion événementielle (Kafka / Pub/Sub).",
+            "Conception de packs d'extension pour la solution Manhattan (Manhattan Proactive).",
+            "Optimisation des accès aux données PostgreSQL (requêtes, indexation) et suivi des performances via Datadog.",
             "Industrialisation des livraisons via pipelines CI/CD et contrôles Sonar."
         ]
     },
@@ -97,9 +101,9 @@ export const experiences = sortByStartDateDesc([
         envTechnique:
             'Java 17 & 21 · Spring Boot 3 & 4 · Microservices · REST · GCP (Cloud Run / GKE / Pub/Sub / IAM / Secret Manager) · Docker · Oracle · PostgreSQL · CI/CD · Sonar · Datadog · Dynatrace · Talend',
         bullets: [
-            "Conception et développement d'APIs REST backend pour des services stratégiques (paiement, fidélité, facturation).",
-            "Déploiement et exploitation Microservices sur GCP (Cloud Run, GKE, Pub/Sub) avec conteneurisation Docker.",
-            "Optimisation des accès données Oracle/PostgreSQL (requêtes, indexation) et suivi des performances via Datadog & Dynatrace.",
+            "Conception et développement d'API REST backend pour des services stratégiques (paiement, fidélité, facturation).",
+            "Déploiement et exploitation de microservices sur GCP (Cloud Run, GKE, Pub/Sub) avec conteneurisation Docker.",
+            "Optimisation des accès aux données Oracle/PostgreSQL (requêtes, indexation) et suivi des performances via Datadog & Dynatrace.",
             "Industrialisation des livraisons via pipelines CI/CD, contrôles Sonar et flux SI avec Talend."
         ]
     },
@@ -112,11 +116,11 @@ export const experiences = sortByStartDateDesc([
         startDate: '2022-03-01',
         endDate: '2024-02-10',
         description:
-            "Équipe Intégration & Export — Périmètre Document Management (ingestion, valorisation, règles métier et diffusion de documents multi-formats).",
+            "Équipe Intégration & Export — Périmètre Document Management (ingestion, valorisation, règles métier et diffusion de documents multiformats).",
         envTechnique:
             'Java 8 / 11 / 17 · Spring Boot 3 · Microservices · REST · Redis · Python · PostgreSQL · Docker · Sonar · Talend',
         bullets: [
-            "Conception et développement d'APIs REST et Microservices Java / Spring Boot 3 pour le traitement et la diffusion de documents.",
+            "Conception et développement d'API REST et de microservices Java / Spring Boot 3 pour le traitement et la diffusion de documents.",
             "Mise en œuvre d'un cache distribué Redis pour accélérer les requêtes à fort volume et soulager PostgreSQL.",
             "Modernisation applicative (migration Java 8/11 vers 17), conteneurisation Docker, scripts Python et suivi de production (N3)."
         ]
@@ -132,11 +136,11 @@ export const experiences = sortByStartDateDesc([
         description:
             "Prise en charge à 360° d'applications métier du secteur public (du besoin au déploiement), avec évolution vers le rôle de référent technique.",
         envTechnique:
-            'PHP · Symfony · HTML/CSS · JavaScript · SQL · APIs REST · Web Services SOAP · Administration Linux · CRM',
+            'PHP · Symfony · HTML/CSS · JavaScript · SQL · API REST · Web Services SOAP · Administration Linux · CRM',
         bullets: [
             "Recueil des besoins, audits techniques et rédaction des spécifications fonctionnelles & techniques.",
-            "Conception, développement et sécurisation d'applications Web et APIs REST / Web Services SOAP (PHP, Symfony) inter-SI.",
-            "Intégration et personnalisation de solutions métier / CRM (SuiteCRM, WordPress) et modules décisionnels.",
+            "Conception, développement et sécurisation d'applications Web et d'API REST / Web Services SOAP (PHP, Symfony) inter-SI.",
+            "Intégration et personnalisation de solutions métier / CRM (SuiteCRM, WordPress) et de modules décisionnels.",
             "Définition des stratégies de tests, administration des serveurs Linux, déploiements et accompagnement technique de l'équipe."
         ]
     },
@@ -145,7 +149,7 @@ export const experiences = sortByStartDateDesc([
         id: 'weldom',
         title: 'Développeur Full Stack',
         company: 'Quadra-Informatique',
-        client: "Weldom (Clermont de l'Oise)",
+        client: "Weldom (Clermont-de-l'Oise)",
         startDate: '2017-02-01',
         endDate: '2017-12-31',
         description:
@@ -184,11 +188,11 @@ export const experiences = sortByStartDateDesc([
         startDate: '2015-04-01',
         endDate: '2015-06-06',
         description:
-            "Conception et développement d'un module centralisé de gestion des utilisateurs et habilitations en architecture MVC.",
+            "Conception et développement d'un module centralisé de gestion des utilisateurs et des habilitations en architecture MVC.",
         envTechnique:
             'PHP · HTML/CSS · JavaScript/jQuery · SQL · MVC',
         bullets: [
-            "Conception de l'architecture MVC et développement du module de gestion des utilisateurs et habilitations.",
+            "Conception de l'architecture MVC et développement du module de gestion des utilisateurs et des habilitations.",
             "Modélisation de la base de données relationnelle et sécurisation de la gestion des comptes."
         ]
     }
@@ -215,7 +219,7 @@ export const education = [
         id: 'bac-es',
         title: 'Baccalauréat ES (Économique & Social)',
         shortTitle: 'Baccalauréat ES',
-        establishment: 'L.I.C.P — Tourcoing',
+        establishment: 'L.I.C.P. — Tourcoing',
         year: '2011',
         description: 'Spécialité Mathématiques.'
     }
@@ -255,7 +259,7 @@ export const sideProjects = [
         status: null,
         stack: 'Java 21 · Spring Boot · RSS Feeds · Mail',
         description:
-            "Service backend d'agrégation et de filtrage de flux RSS permettant l'envoi automatisé de résumés d'actualités par email.",
+            "Service backend d'agrégation et de filtrage de flux RSS permettant l'envoi automatisé de résumés d'actualités par e-mail.",
         category: 'Backend Java'
     },
     {

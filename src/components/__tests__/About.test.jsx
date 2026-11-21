@@ -26,11 +26,11 @@ describe('About component', () => {
 
     // Verify new position values
     expect(img.style.objectPosition).toBe('center top');
-    expect(img.style.transformOrigin).toBe('top center');
+    expect(img.style.transformOrigin).toBe('center top');
 
     // Trigger image hover handlers for coverage
     fireEvent.mouseEnter(img);
-    expect(img.style.transform).toContain('scale(1.10)');
+    expect(img.style.transform).toContain('scale(1.1)');
     fireEvent.mouseLeave(img);
     expect(img.style.transform).toContain('scale(1.05)');
 
@@ -39,7 +39,7 @@ describe('About component', () => {
     fireEvent.mouseEnter(sportCard);
     expect(sportCard.style.transform).toBe('translateY(-2px)');
     fireEvent.mouseLeave(sportCard);
-    expect(sportCard.style.transform).toBe('translateY(0)');
+    expect(sportCard.style.transform).toBe('translateY(0px)');
   });
 
   it('renders fallback Heart icon when an unknown hobby icon is provided', async () => {

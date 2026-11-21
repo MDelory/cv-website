@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../sort-arrow-sprite.png);
@@ -19,6 +20,16 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../index.html">All files</a> / <a href="index.html">src/data</a> cvData.js</h1>
         <div class='clearfix'>
             
@@ -333,7 +344,11 @@
 <a name='L268'></a><a href='#L268'>268</a>
 <a name='L269'></a><a href='#L269'>269</a>
 <a name='L270'></a><a href='#L270'>270</a>
-<a name='L271'></a><a href='#L271'>271</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L271'></a><a href='#L271'>271</a>
+<a name='L272'></a><a href='#L272'>272</a>
+<a name='L273'></a><a href='#L273'>273</a>
+<a name='L274'></a><a href='#L274'>274</a>
+<a name='L275'></a><a href='#L275'>275</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">6x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -400,7 +415,11 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -621,10 +640,10 @@ export const getAge = () =&gt; calculateAge(personalInfo.birthDate);
 &nbsp;
 export const profileSummary = {
     short: (age) =&gt;
-        `Développeur Senior Backend, âgé de ${age} ans, avec 10 ans d’expérience en développement logiciel. Spécialisé en Java / Spring Boot, APIs REST et architectures Microservices, j’interviens sur la conception, l’évolution et l’optimisation de services backend dans des environnements métier critiques et à fort volume. Expérience en GCP, Docker, CI/CD et bases de données SQL, avec une attention particulière portée à la qualité, la performance et la fiabilité des applications.`,
+        `Développeur Senior Backend, âgé de ${age} ans, avec 10 ans d’expérience en développement logiciel. Spécialisé en Java / Spring Boot, API REST et architectures Microservices, j’interviens sur la conception, l’évolution et l’optimisation de services backend dans des environnements métier critiques et à fort volume. Expérience en GCP, Docker, CI/CD et bases de données SQL, avec une attention particulière portée à la qualité, la performance et la fiabilité des applications.`,
 &nbsp;
     full: (age) =&gt;
-        `Développeur Senior Backend, âgé de ${age} ans, avec 10 ans d’expérience en développement logiciel, dont plus de 5 ans en Java / Spring Boot. Spécialisé dans la conception et l’évolution d’APIs REST et de services Microservices, j’interviens sur des systèmes métier critiques et à fort volume, de la conception jusqu’au déploiement et au maintien en conditions opérationnelles. Expérience de Java 8 à 25, Spring Boot 3, GCP, Docker, CI/CD et des bases de données Oracle / PostgreSQL / Redis. Habitué aux problématiques de qualité logicielle, de performance, de résilience, d’observabilité et de modernisation applicative, avec une approche orientée Clean Code, DDD et tests automatisés.`
+        `Développeur Senior Backend, âgé de ${age} ans, avec 10 ans d’expérience en développement logiciel, dont plus de 5 ans en Java / Spring Boot. Spécialisé dans la conception et l’évolution d’API REST et d’architectures Microservices, j’interviens sur des systèmes métier critiques et à fort volume, de la conception jusqu’au déploiement et au maintien en condition opérationnelle. Expérience de Java 8 à 25, Spring Boot 3 &amp; 4, GCP, Docker, CI/CD et des bases de données Oracle / PostgreSQL / Redis. Habitué aux problématiques de qualité logicielle, de performance, de résilience, d’observabilité et de modernisation applicative, avec une approche orientée Clean Code, DDD et tests automatisés.`
 };
 &nbsp;
 export const skillCategories = [
@@ -634,11 +653,12 @@ export const skillCategories = [
         pdfLabel: 'BACKEND &amp; ARCHITECTURE',
         skills: [
             'Java 8 → 25',
-            'Spring Boot 3 · Spring Framework',
-            'Microservices &amp; APIs REST',
+            'Spring Boot 3 &amp; 4 · Spring Framework',
+            'Microservices &amp; API REST',
             'Architecture distribuée &amp; conception de services',
             'Clean Code · DDD · Design Patterns',
             'Tests automatisés · JUnit · Mockito · TDD',
+            'Apache Velocity (via Manhattan Proactive)'
         ]
     },
     {
@@ -649,6 +669,7 @@ export const skillCategories = [
             'PostgreSQL · Oracle',
             'Redis · Cache distribué',
             'MySQL / MariaDB',
+            'Liquibase',
             'Modélisation de données',
             'Optimisation SQL &amp; performances',
         ]
@@ -661,6 +682,7 @@ export const skillCategories = [
             'GCP — Cloud Run · GKE · Pub/Sub',
             'GCP — IAM · Cloud Storage · Secret Manager',
             'Docker',
+            'Kafka',
             'CI/CD · GitHub Actions',
             'Datadog · Dynatrace · Supervision',
             'Sonar · Qualité &amp; analyse statique',
@@ -673,20 +695,21 @@ export const skillCategories = [
 export const experiences = sortByStartDateDesc([
     {
         id: 'leroymerlin',
-        title: 'Développeur FullStack Senior',
+        title: 'Développeur Full Stack Senior',
         company: 'Portage salarial',
-        client: 'LeroyMerlin',
+        client: 'Leroy Merlin',
         startDate: '2026-10-01',
         endDate: '',
         description:
-            "Équipe WMS Platform — Périmètre logistique de migration des systèmes de gestion d'entrepôt vers une solution SaaS mutualisée",
+            "Équipe WMS Platform — Périmètre logistique de migration des systèmes de gestion d'entrepôt vers une solution SaaS mutualisée.",
         envTechnique:
-            'Java 25 · Spring Boot 4 · Microservices · REST · Kafka · WMS Manhattan · GCP (GKE / Pub/Sub) · Docker · PostgreSQL · Vue.js · CI/CD · Sonar · Datadog · Debezium',
+            'Java 25 · Spring Boot 4 · Microservices · REST · Kafka · WMS Manhattan · GCP (GKE / Pub/Sub) · Docker · PostgreSQL · Liquibase · Vue.js · CI/CD · Sonar · Datadog · Debezium',
         bullets: [
-            "Conception et développement d'une plateforme de flux backend pour la gestion d'entrepôts (WMS)",
-            "Développement et maintien d'une plateforme Front de monitoring (Vue.js)",
-            "Déploiement et exploitation Microservices sur GCP (GKE) avec conteneurisation Docker et gestion événementielle (Kafka / Pub/Sub).",
-            "Optimisation des accès données PostgreSQL (requêtes, indexation) et suivi des performances via Datadog.",
+            "Conception et développement d'une plateforme de flux backend pour la gestion d'entrepôts (WMS).",
+            "Développement et maintien d'une plateforme front-end de monitoring (Vue.js).",
+            "Déploiement et exploitation de microservices sur GCP (GKE) avec conteneurisation Docker et gestion événementielle (Kafka / Pub/Sub).",
+            "Conception de packs d'extension pour la solution Manhattan (Manhattan Proactive).",
+            "Optimisation des accès aux données PostgreSQL (requêtes, indexation) et suivi des performances via Datadog.",
             "Industrialisation des livraisons via pipelines CI/CD et contrôles Sonar."
         ]
     },
@@ -702,9 +725,9 @@ export const experiences = sortByStartDateDesc([
         envTechnique:
             'Java 17 &amp; 21 · Spring Boot 3 &amp; 4 · Microservices · REST · GCP (Cloud Run / GKE / Pub/Sub / IAM / Secret Manager) · Docker · Oracle · PostgreSQL · CI/CD · Sonar · Datadog · Dynatrace · Talend',
         bullets: [
-            "Conception et développement d'APIs REST backend pour des services stratégiques (paiement, fidélité, facturation).",
-            "Déploiement et exploitation Microservices sur GCP (Cloud Run, GKE, Pub/Sub) avec conteneurisation Docker.",
-            "Optimisation des accès données Oracle/PostgreSQL (requêtes, indexation) et suivi des performances via Datadog &amp; Dynatrace.",
+            "Conception et développement d'API REST backend pour des services stratégiques (paiement, fidélité, facturation).",
+            "Déploiement et exploitation de microservices sur GCP (Cloud Run, GKE, Pub/Sub) avec conteneurisation Docker.",
+            "Optimisation des accès aux données Oracle/PostgreSQL (requêtes, indexation) et suivi des performances via Datadog &amp; Dynatrace.",
             "Industrialisation des livraisons via pipelines CI/CD, contrôles Sonar et flux SI avec Talend."
         ]
     },
@@ -717,11 +740,11 @@ export const experiences = sortByStartDateDesc([
         startDate: '2022-03-01',
         endDate: '2024-02-10',
         description:
-            "Équipe Intégration &amp; Export — Périmètre Document Management (ingestion, valorisation, règles métier et diffusion de documents multi-formats).",
+            "Équipe Intégration &amp; Export — Périmètre Document Management (ingestion, valorisation, règles métier et diffusion de documents multiformats).",
         envTechnique:
             'Java 8 / 11 / 17 · Spring Boot 3 · Microservices · REST · Redis · Python · PostgreSQL · Docker · Sonar · Talend',
         bullets: [
-            "Conception et développement d'APIs REST et Microservices Java / Spring Boot 3 pour le traitement et la diffusion de documents.",
+            "Conception et développement d'API REST et de microservices Java / Spring Boot 3 pour le traitement et la diffusion de documents.",
             "Mise en œuvre d'un cache distribué Redis pour accélérer les requêtes à fort volume et soulager PostgreSQL.",
             "Modernisation applicative (migration Java 8/11 vers 17), conteneurisation Docker, scripts Python et suivi de production (N3)."
         ]
@@ -737,11 +760,11 @@ export const experiences = sortByStartDateDesc([
         description:
             "Prise en charge à 360° d'applications métier du secteur public (du besoin au déploiement), avec évolution vers le rôle de référent technique.",
         envTechnique:
-            'PHP · Symfony · HTML/CSS · JavaScript · SQL · APIs REST · Web Services SOAP · Administration Linux · CRM',
+            'PHP · Symfony · HTML/CSS · JavaScript · SQL · API REST · Web Services SOAP · Administration Linux · CRM',
         bullets: [
             "Recueil des besoins, audits techniques et rédaction des spécifications fonctionnelles &amp; techniques.",
-            "Conception, développement et sécurisation d'applications Web et APIs REST / Web Services SOAP (PHP, Symfony) inter-SI.",
-            "Intégration et personnalisation de solutions métier / CRM (SuiteCRM, WordPress) et modules décisionnels.",
+            "Conception, développement et sécurisation d'applications Web et d'API REST / Web Services SOAP (PHP, Symfony) inter-SI.",
+            "Intégration et personnalisation de solutions métier / CRM (SuiteCRM, WordPress) et de modules décisionnels.",
             "Définition des stratégies de tests, administration des serveurs Linux, déploiements et accompagnement technique de l'équipe."
         ]
     },
@@ -750,7 +773,7 @@ export const experiences = sortByStartDateDesc([
         id: 'weldom',
         title: 'Développeur Full Stack',
         company: 'Quadra-Informatique',
-        client: "Weldom (Clermont de l'Oise)",
+        client: "Weldom (Clermont-de-l'Oise)",
         startDate: '2017-02-01',
         endDate: '2017-12-31',
         description:
@@ -789,11 +812,11 @@ export const experiences = sortByStartDateDesc([
         startDate: '2015-04-01',
         endDate: '2015-06-06',
         description:
-            "Conception et développement d'un module centralisé de gestion des utilisateurs et habilitations en architecture MVC.",
+            "Conception et développement d'un module centralisé de gestion des utilisateurs et des habilitations en architecture MVC.",
         envTechnique:
             'PHP · HTML/CSS · JavaScript/jQuery · SQL · MVC',
         bullets: [
-            "Conception de l'architecture MVC et développement du module de gestion des utilisateurs et habilitations.",
+            "Conception de l'architecture MVC et développement du module de gestion des utilisateurs et des habilitations.",
             "Modélisation de la base de données relationnelle et sécurisation de la gestion des comptes."
         ]
     }
@@ -820,7 +843,7 @@ export const education = [
         id: 'bac-es',
         title: 'Baccalauréat ES (Économique &amp; Social)',
         shortTitle: 'Baccalauréat ES',
-        establishment: 'L.I.C.P — Tourcoing',
+        establishment: 'L.I.C.P. — Tourcoing',
         year: '2011',
         description: 'Spécialité Mathématiques.'
     }
@@ -860,7 +883,7 @@ export const sideProjects = [
         status: null,
         stack: 'Java 21 · Spring Boot · RSS Feeds · Mail',
         description:
-            "Service backend d'agrégation et de filtrage de flux RSS permettant l'envoi automatisé de résumés d'actualités par email.",
+            "Service backend d'agrégation et de filtrage de flux RSS permettant l'envoi automatisé de résumés d'actualités par e-mail.",
         category: 'Backend Java'
     },
     {
@@ -879,8 +902,8 @@ export const sideProjects = [
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-10-12T12:41:22.081Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-11-21T14:51:00.553Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

@@ -55,7 +55,7 @@ const Hero = () => {
                     padding: '0 0.5rem'
                 }}>
                     Conception de systèmes back-end robustes, évolutifs et sécurisés.
-                    Spécialiste <strong style={{ color: 'var(--color-accent)' }}>Java (8 → 21/25)</strong>, Spring Boot 3 et architectures <strong style={{ color: 'var(--color-accent)' }}>Microservices</strong>.
+                    Spécialiste <strong style={{ color: 'var(--color-accent)' }}>Java (8 → 21/25)</strong>, Spring Boot 3 & 4 et architectures <strong style={{ color: 'var(--color-accent)' }}>Microservices</strong>.
                 </p>
 
                 {/* CTA PDF Download */}
