@@ -1,67 +1,54 @@
 import React from 'react';
-import { Database, Server, Shield } from 'lucide-react';
-import ParticleBackground from './ParticleBackground';
+import { Layers, BrainCircuit, Database, Shield, Server } from 'lucide-react';
 import { skillCategories } from '../data/cvData';
 
 const iconMap = {
+    fullstack: Layers,
     backend: Server,
+    ai: BrainCircuit,
     database: Database,
     devops: Shield,
 };
 
-const SkillCard = ({ icon, title, skills }) => {
+const SkillCard = ({ icon, title, skills, badge }) => {
     const Icon = icon;
     return (
-    <div style={{
-        padding: '2rem',
-        background: 'var(--color-bg-secondary)',
-        borderRadius: '8px',
-        transition: 'transform 0.3s ease',
-        cursor: 'default'
-    }}
-        onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-5px)'}
-        onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
-    >
-        <div style={{
-            display: 'inline-flex',
-            padding: '1rem',
-            background: 'rgba(59, 130, 246, 0.1)',
-            borderRadius: '50%',
-            marginBottom: '1.5rem'
-        }}>
-            <Icon size={32} color="var(--color-primary)" />
-        </div>
-        <h3 style={{ marginBottom: '1rem', fontSize: '1.3rem' }}>{title}</h3>
-        <ul style={{ listStyle: 'none', color: 'var(--color-text-muted)' }}>
-            {skills.map((skill, index) => (
-                <li key={index} style={{ marginBottom: '0.5rem', display: 'flex', alignItems: 'center' }}>
-                    <span style={{
-                        width: '6px',
-                        height: '6px',
-                        background: 'var(--color-primary)',
-                        borderRadius: '50%',
-                        marginRight: '10px'
-                    }} />
-                    {skill}
-                </li>
-            ))}
-        </ul>
-    </div>
+        <article className="skill-card">
+            <div className="skill-card-header">
+                <div className="skill-card-identity">
+                    <div className="skill-icon-box" aria-hidden="true">
+                        <Icon size={21} />
+                    </div>
+                    <h3 className="skill-card-title">{title}</h3>
+                </div>
+                {badge && <span className="skill-card-badge">{badge}</span>}
+            </div>
+
+            <ul className="skill-list">
+                {skills.map((skill, index) => (
+                    <li key={index}>
+                        <span className="skill-bullet" aria-hidden="true" />
+                        <span>{skill}</span>
+                    </li>
+                ))}
+            </ul>
+        </article>
     );
 };
 
 const Skills = () => {
     return (
-        <section id="skills" style={{ backgroundColor: 'var(--color-bg)', position: 'relative', overflow: 'hidden' }}>
-            <ParticleBackground />
-            <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-                <h2>Compétences Techniques</h2>
-                <div style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                    gap: '2rem',
-                    marginTop: '3rem'
-                }}>
+        <section id="skills" className="skills-section">
+            <div className="container">
+                <div className="section-header">
+                    <span className="section-kicker">03 — Expertise</span>
+                    <h2>Compétences Techniques</h2>
+                    <p className="section-subtitle">
+                        Une maîtrise transverse orientée conception, architecture distribuée, données, Cloud GCP et ingénierie augmentée par l&apos;IA.
+                    </p>
+                </div>
+
+                <div className="skills-grid">
                     {skillCategories.map((cat) => {
                         const Icon = iconMap[cat.id] || Server;
                         return (
@@ -70,6 +57,7 @@ const Skills = () => {
                                 icon={Icon}
                                 title={cat.title}
                                 skills={cat.skills}
+                                badge={cat.badge}
                             />
                         );
                     })}

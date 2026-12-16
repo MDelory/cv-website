@@ -1,15 +1,17 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import Contact from '../Contact';
 
 describe('Contact component', () => {
-  it('renders contact details, mailto link, and social links', () => {
+  it('renders contact details, mailto link, PDF button, and social links', () => {
     render(<Contact />);
 
     expect(screen.getByText('Me Contacter')).toBeInTheDocument();
     const mailLink = screen.getByRole('link', { name: /contactez-moi/i });
     expect(mailLink).toHaveAttribute('href', 'mailto:delorymartin@gmail.com');
+
+    expect(screen.getByRole('button', { name: /télécharger cv/i })).toBeInTheDocument();
 
     const links = screen.getAllByRole('link');
     const githubAnchor = links.find(l => l.getAttribute('href')?.includes('github.com'));
@@ -22,19 +24,6 @@ describe('Contact component', () => {
     expect(linkedinAnchor).toHaveAttribute('target', '_blank');
     expect(linkedinAnchor).toHaveAttribute('rel', 'noopener noreferrer');
 
-    if (githubAnchor) {
-      fireEvent.mouseEnter(githubAnchor);
-      expect(githubAnchor.style.color).toBe('var(--color-primary)');
-      fireEvent.mouseLeave(githubAnchor);
-      expect(githubAnchor.style.color).toBe('var(--color-text-muted)');
-    }
-
-    if (linkedinAnchor) {
-      fireEvent.mouseEnter(linkedinAnchor);
-      expect(linkedinAnchor.style.color).toBe('var(--color-primary)');
-      fireEvent.mouseLeave(linkedinAnchor);
-      expect(linkedinAnchor.style.color).toBe('var(--color-text-muted)');
-    }
+    expect(screen.queryByText(/Propulsé par Antigravity AI/i)).not.toBeInTheDocument();
   });
 });
-

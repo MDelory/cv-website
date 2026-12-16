@@ -1,145 +1,92 @@
 import React from 'react';
 import { calculateDuration, sortByStartDateDesc } from '../utils/dateUtils';
 import { Briefcase, GraduationCap, FolderGit2 } from 'lucide-react';
-import ParticleBackground from './ParticleBackground';
 import { experiences, education, sideProjects } from '../data/cvData';
 
-const ExperienceItem = ({ title, company, client, startDate, endDate, description, envTechnique, isLast, bullets }) => {
+const ExperienceItem = ({ title, company, client, startDate, endDate, description, envTechnique, bullets }) => {
     const duration = calculateDuration(startDate, endDate || new Date());
     const endDisplay = endDate ? new Date(endDate).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' }) : "Aujourd'hui";
     const startDisplay = new Date(startDate).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
+    const techList = envTechnique
+        ? envTechnique.split('·').map((item) => item.trim()).filter(Boolean)
+        : [];
 
     return (
-        <div style={{
-            position: 'relative',
-            paddingLeft: '3rem',
-            marginBottom: isLast ? '0' : '3rem',
-        }}>
-            <div style={{
-                position: 'absolute',
-                left: '-9px',
-                top: '0',
-                width: '20px',
-                height: '20px',
-                background: 'var(--color-primary)',
-                borderRadius: '50%',
-                boxShadow: '0 0 0 5px var(--color-bg)',
-                zIndex: 2
-            }} />
+        <article className="experience-card">
+            <div className="experience-dot" aria-hidden="true" />
 
-            <h3 style={{ marginBottom: '0.5rem', fontSize: '1.5rem' }}>{title}</h3>
-            {company && <h4 style={{ color: 'var(--color-primary)', fontSize: '1.1rem', marginBottom: '0.2rem' }}>
-                <span style={{ color: 'var(--color-text-muted)', fontWeight: 'normal' }}>Entreprise : </span>{company}
-            </h4>}
-            {client && <h4 style={{ color: 'var(--color-primary)', fontSize: '1.1rem', marginBottom: '0.5rem' }}>
-                <span style={{ color: 'var(--color-text-muted)', fontWeight: 'normal' }}>Client : </span>{client}
-            </h4>}
-            <div style={{
-                display: 'inline-block',
-                padding: '0.2rem 0.8rem',
-                background: 'rgba(59, 130, 246, 0.1)',
-                color: 'var(--color-primary)',
-                borderRadius: '20px',
-                fontSize: '0.85rem',
-                marginBottom: '1rem',
-                fontWeight: '600'
-            }}>
-                {startDisplay} - {endDisplay} • {duration}
+            <div className="experience-card-top">
+                <h3 className="experience-title">{title}</h3>
+                <span className="experience-period">
+                    {startDisplay} – {endDisplay} · {duration}
+                </span>
             </div>
-            <p style={{ color: 'var(--color-text-muted)', marginBottom: '0.75rem', lineHeight: '1.6' }}>{description}</p>
-            
+
+            <div className="experience-meta">
+                {company && (
+                    <span>
+                        Entreprise : <strong>{company}</strong>
+                    </span>
+                )}
+                {client && (
+                    <span>
+                        Client : <strong>{client}</strong>
+                    </span>
+                )}
+            </div>
+
+            {description && <p className="experience-desc">{description}</p>}
+
             {bullets && bullets.length > 0 && (
-                <ul style={{
-                    paddingLeft: '1.2rem',
-                    marginBottom: '0.8rem',
-                    color: 'var(--color-text-muted)',
-                    fontSize: '0.92rem',
-                    lineHeight: '1.5'
-                }}>
+                <ul className="experience-bullets">
                     {bullets.map((b, idx) => (
-                        <li key={idx} style={{ marginBottom: '0.4rem' }}>{b}</li>
+                        <li key={idx}>{b}</li>
                     ))}
                 </ul>
             )}
 
-            {envTechnique && (
-                <p style={{ fontSize: '0.88rem', color: 'var(--color-primary)', fontWeight: '500' }}>
-                    <span style={{ color: 'var(--color-text-muted)', fontWeight: '600' }}>Env. Technique : </span>{envTechnique}
-                </p>
+            {techList.length > 0 && (
+                <div className="tech-tags" aria-label="Environnement technique">
+                    {techList.map((tech, idx) => (
+                        <span key={idx} className="tech-tag">
+                            {tech}
+                        </span>
+                    ))}
+                </div>
             )}
-        </div>
+        </article>
     );
 };
 
 const ExperienceGroup = ({ children }) => (
-    <div style={{
-        position: 'relative',
-        borderLeft: '2px solid rgba(59, 130, 246, 0.3)',
-        marginBottom: '3rem'
-    }}>
+    <div className="experience-group">
         {children}
     </div>
 );
 
 const EducationItem = ({ title, establishment, year, description }) => (
-    <div style={{ marginBottom: '2rem', paddingLeft: '1.5rem', borderLeft: '2px solid var(--color-bg-secondary)', position: 'relative' }}>
-        <div style={{
-            position: 'absolute',
-            left: '-5px',
-            top: '0.5rem',
-            width: '8px',
-            height: '8px',
-            background: 'var(--color-text-muted)',
-            borderRadius: '50%'
-        }} />
-        <h4 style={{ color: 'var(--color-primary)', fontSize: '1rem', marginBottom: '0.2rem' }}>{title}</h4>
-        <p style={{ color: 'var(--color-text)', fontWeight: '500', fontSize: '0.9rem', marginBottom: '0.2rem' }}>{establishment}</p>
-        <span style={{
-            display: 'inline-block',
-            fontSize: '0.8rem',
-            color: 'var(--color-text-muted)',
-            marginBottom: '0.5rem'
-        }}>{year}</span>
-        {description && <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', lineHeight: '1.4' }}>{description}</p>}
+    <div className="sidebar-card">
+        <h4 className="sidebar-card-title">{title}</h4>
+        <p className="sidebar-card-subtitle">{establishment}</p>
+        <span className="sidebar-card-year">{year}</span>
+        {description && <p className="sidebar-card-desc">{description}</p>}
     </div>
 );
 
 const SideProjectItem = ({ title, status, stack, description }) => (
-    <div style={{ marginBottom: '2rem', paddingLeft: '1.5rem', borderLeft: '2px solid var(--color-primary)', position: 'relative' }}>
-        <div style={{
-            position: 'absolute',
-            left: '-5px',
-            top: '0.5rem',
-            width: '8px',
-            height: '8px',
-            background: 'var(--color-primary)',
-            borderRadius: '50%'
-        }} />
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.2rem' }}>
-            <h4 style={{ color: 'var(--color-primary)', fontSize: '1rem', margin: 0 }}>{title}</h4>
-            {status && (
-                <span style={{
-                    fontSize: '0.72rem',
-                    padding: '0.15rem 0.5rem',
-                    background: 'rgba(234, 179, 8, 0.15)',
-                    color: '#eab308',
-                    borderRadius: '12px',
-                    fontWeight: '600'
-                }}>
-                    {status}
-                </span>
-            )}
+    <div className="sidebar-card sidebar-card--project">
+        <div className="project-header-row">
+            <h4 className="sidebar-card-title" style={{ marginBottom: 0 }}>{title}</h4>
+            {status && <span className="project-status-pill">{status}</span>}
         </div>
-        <p style={{ color: 'var(--color-text)', fontWeight: '500', fontSize: '0.85rem', marginBottom: '0.4rem' }}>{stack}</p>
-        {description && <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', lineHeight: '1.4' }}>{description}</p>}
+        <p className="project-stack">{stack}</p>
+        {description && <p className="sidebar-card-desc">{description}</p>}
     </div>
 );
 
 const Experience = () => {
-    // Trier les expériences par date de début décroissante (du plus récent au moins récent)
     const sortedExperiences = sortByStartDateDesc(experiences);
 
-    // Regrouper les expériences consécutives par entreprise tout en respectant l'ordre chronologique décroissant
     const experienceGroups = sortedExperiences.reduce((groups, exp) => {
         const lastGroup = groups[groups.length - 1];
         if (lastGroup && lastGroup.company === exp.company) {
@@ -147,34 +94,34 @@ const Experience = () => {
         } else {
             groups.push({
                 company: exp.company,
-                items: [exp]
+                items: [exp],
             });
         }
         return groups;
     }, []);
 
     return (
-        <section id="experience" style={{ position: 'relative', overflow: 'hidden' }}>
-            <ParticleBackground />
-            <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-                <h2>Expérience & Formation</h2>
-                <div style={{
-                    marginTop: '3rem',
-                    display: 'flex',
-                    gap: '4rem',
-                    flexWrap: 'wrap',
-                    alignItems: 'flex-start'
-                }}>
-                    {/* Section Expérience */}
-                    <div style={{ flex: '2', minWidth: '300px' }}>
-                        <h3 style={{ fontSize: '1.8rem', marginBottom: '2rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                            <Briefcase size={32} color="var(--color-primary)" />
-                            Expérience
+        <section id="experience" className="experience-section">
+            <div className="container">
+                <div className="section-header">
+                    <span className="section-kicker">02 — Parcours</span>
+                    <h2>Expérience &amp; Formation</h2>
+                    <p className="section-subtitle">
+                        10 ans de conception, d&apos;architecture et de mise en production sur des plateformes à forts enjeux métier (Retail, Logistique WMS, Finance, Secteur Public).
+                    </p>
+                </div>
+
+                <div className="experience-layout">
+                    {/* Colonne Expérience */}
+                    <div>
+                        <h3 className="column-heading">
+                            <Briefcase size={21} color="var(--color-primary)" />
+                            <span>Expérience</span>
                         </h3>
 
                         {experienceGroups.map((group, groupIndex) => (
                             <ExperienceGroup key={`${group.company || 'group'}-${groupIndex}`}>
-                                {group.items.map((exp, i) => (
+                                {group.items.map((exp) => (
                                     <ExperienceItem
                                         key={exp.id}
                                         title={exp.title}
@@ -185,42 +132,45 @@ const Experience = () => {
                                         description={exp.description}
                                         envTechnique={exp.envTechnique}
                                         bullets={exp.bullets}
-                                        isLast={i === group.items.length - 1}
                                     />
                                 ))}
                             </ExperienceGroup>
                         ))}
                     </div>
 
-                    {/* Section Formation & Side Projects */}
-                    <div style={{ flex: '1', minWidth: '250px' }}>
-                        <h3 style={{ fontSize: '1.5rem', marginBottom: '2rem', color: 'var(--color-text)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                            <GraduationCap size={28} color="var(--color-primary)" />
-                            Formation
+                    {/* Colonne Formation & Side Projects */}
+                    <div>
+                        <h3 className="column-heading">
+                            <GraduationCap size={21} color="var(--color-primary)" />
+                            <span>Formation</span>
                         </h3>
-                        {education.map((edu) => (
-                            <EducationItem
-                                key={edu.id}
-                                title={edu.title}
-                                establishment={edu.establishment}
-                                year={edu.year}
-                                description={edu.description}
-                            />
-                        ))}
+                        <div className="sidebar-stack">
+                            {education.map((edu) => (
+                                <EducationItem
+                                    key={edu.id}
+                                    title={edu.title}
+                                    establishment={edu.establishment}
+                                    year={edu.year}
+                                    description={edu.description}
+                                />
+                            ))}
+                        </div>
 
-                        <h3 style={{ fontSize: '1.5rem', marginTop: '3rem', marginBottom: '2rem', color: 'var(--color-text)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                            <FolderGit2 size={28} color="var(--color-primary)" />
-                            Side Projects
+                        <h3 className="column-heading" style={{ marginTop: '2.5rem' }}>
+                            <FolderGit2 size={21} color="var(--color-primary)" />
+                            <span>Side Projects</span>
                         </h3>
-                        {sideProjects.map((project) => (
-                            <SideProjectItem
-                                key={project.id}
-                                title={project.title}
-                                status={project.status}
-                                stack={project.stack}
-                                description={project.description}
-                            />
-                        ))}
+                        <div className="sidebar-stack">
+                            {sideProjects.map((project) => (
+                                <SideProjectItem
+                                    key={project.id}
+                                    title={project.title}
+                                    status={project.status}
+                                    stack={project.stack}
+                                    description={project.description}
+                                />
+                            ))}
+                        </div>
                     </div>
                 </div>
             </div>
@@ -229,4 +179,3 @@ const Experience = () => {
 };
 
 export default Experience;
-

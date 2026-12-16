@@ -1,10 +1,9 @@
 import React from 'react';
-import { getAge, hobbies, experiences } from '../data/cvData';
+import { getAge, hobbies, experiences, personalInfo } from '../data/cvData';
 import { getAvailabilityStatus } from '../utils/dateUtils';
-import { Code, Server, MapPin, Car, Dumbbell, Utensils, Heart } from 'lucide-react';
+import { Layers, Compass, ShieldCheck, MapPin, Car, Dumbbell, Utensils, Heart } from 'lucide-react';
 import { FaChessBishop } from 'react-icons/fa6';
-import ParticleBackground from './ParticleBackground';
-import profileImg from '../assets/person_cutout.png';
+import profileImg from '../assets/portrait.jpg';
 
 const hobbyIconMap = {
     Dumbbell,
@@ -13,270 +12,128 @@ const hobbyIconMap = {
     Crown: FaChessBishop,
 };
 
-const iosStatusConfigs = {
+const statusConfigs = {
     green: {
-        bg: 'rgba(48, 209, 88, 0.08)',
-        border: 'rgba(48, 209, 88, 0.25)',
-        ledColor: '#30d158',
-        glow: '0 0 7px rgba(48, 209, 88, 0.75)',
-        textColor: '#30d158'
+        ledColor: '#22c55e',
+        glow: '0 0 6px rgba(34, 197, 94, 0.5)',
     },
     orange: {
-        bg: 'rgba(255, 159, 10, 0.08)',
-        border: 'rgba(255, 159, 10, 0.25)',
-        ledColor: '#ff9f0a',
-        glow: '0 0 7px rgba(255, 159, 10, 0.75)',
-        textColor: '#ff9f0a'
+        ledColor: '#f59e0b',
+        glow: '0 0 6px rgba(245, 158, 11, 0.5)',
     },
     red: {
-        bg: 'rgba(255, 69, 58, 0.08)',
-        border: 'rgba(255, 69, 58, 0.25)',
-        ledColor: '#ff453a',
-        glow: '0 0 7px rgba(255, 69, 58, 0.75)',
-        textColor: '#ff453a'
-    }
+        ledColor: '#ef4444',
+        glow: '0 0 6px rgba(239, 68, 68, 0.5)',
+    },
 };
 
 const About = () => {
     const age = getAge();
     const availability = getAvailabilityStatus(experiences);
-    const config = iosStatusConfigs[availability.color] || iosStatusConfigs.green;
+    const config = statusConfigs[availability.color] || statusConfigs.green;
 
     return (
-        <section id="about" style={{ position: 'relative', backgroundColor: 'var(--color-bg-secondary)', overflow: 'hidden' }}>
-            <ParticleBackground />
-            <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-                <h2>À propos de moi</h2>
-                <div style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-                    gap: '4rem',
-                    alignItems: 'start',
-                    marginTop: '3rem'
-                }}>
-                    {/* Colonne Gauche : Identité, Statut & Logistique */}
-                    <div style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        maxWidth: '380px',
-                        margin: '0 auto',
-                        width: '100%'
-                    }}>
-                        <div style={{
-                            position: 'relative',
-                            width: '100%',
-                            aspectRatio: '4/5',
-                            borderRadius: '24px',
-                            overflow: 'hidden',
-                            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(59, 130, 246, 0.25)',
-                            border: '2px solid rgba(59, 130, 246, 0.4)',
-                            background: 'radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 60%, #050811 100%)'
-                        }}>
+        <section id="about" className="about-section">
+            <div className="container">
+                <div className="section-header">
+                    <span className="section-kicker">01 — Profil</span>
+                    <h2>À propos de moi</h2>
+                </div>
+
+                <div className="about-grid">
+                    {/* Colonne Gauche : Portrait, Disponibilité & Logistique */}
+                    <div className="about-sidebar">
+                        <div className="portrait-frame">
                             <img
                                 src={profileImg}
-                                alt="Martin Delory"
-                                style={{
-                                    width: '100%',
-                                    height: '115%',
-                                    objectFit: 'cover',
-                                    objectPosition: 'center top',
-                                    transform: 'scale(1.05) translateY(-8%)',
-                                    transformOrigin: 'top center',
-                                    transition: 'transform 0.5s ease'
-                                }}
-                                onMouseEnter={(e) => e.target.style.transform = 'scale(1.10) translateY(-8%)'}
-                                onMouseLeave={(e) => e.target.style.transform = 'scale(1.05) translateY(-8%)'}
+                                alt={`${personalInfo.firstName} ${personalInfo.lastName}`}
+                                className="portrait-img"
                             />
-                            <div style={{
-                                position: 'absolute',
-                                inset: 0,
-                                background: 'linear-gradient(to top, rgba(10, 10, 10, 0.5) 0%, transparent 40%)',
-                                pointerEvents: 'none'
-                            }} />
                         </div>
 
-                        {/* Status de disponibilité informatif & discret sous la photo */}
-                        <div
-                            data-testid="availability-badge"
-                            style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '0.45rem',
-                                padding: '0.3rem 0.75rem',
-                                borderRadius: '20px',
-                                background: 'rgba(255, 255, 255, 0.03)',
-                                border: '1px solid rgba(255, 255, 255, 0.08)',
-                                marginTop: '1.2rem',
-                                marginBottom: '1.2rem'
-                            }}
-                        >
-                            <span
-                                data-testid="led-indicator"
-                                className="ios-led-dot"
-                                style={{
-                                    width: '6px',
-                                    height: '6px',
-                                    backgroundColor: config.ledColor,
-                                    boxShadow: config.glow
-                                }}
-                            />
-                            <span style={{
-                                fontSize: '0.78rem',
-                                fontWeight: '500',
-                                color: 'var(--color-text-muted)',
-                                letterSpacing: '0.01em'
-                            }}>
-                                {availability.label}
-                            </span>
-                        </div>
-
-                        {/* Cartes Informations Logistiques */}
-                        <div style={{
-                            display: 'grid',
-                            gridTemplateColumns: '1fr 1fr',
-                            gap: '0.8rem',
-                            width: '100%'
-                        }}>
-                            <div style={{
-                                padding: '1rem 0.8rem',
-                                background: 'rgba(10, 10, 10, 0.8)',
-                                borderRadius: '8px',
-                                border: '1px solid #333',
-                                textAlign: 'center',
-                                backdropFilter: 'blur(5px)'
-                            }}>
-                                <MapPin size={26} color="var(--color-primary)" style={{ marginBottom: '0.4rem' }} />
-                                <h3 style={{ fontSize: '0.95rem', marginBottom: '0.15rem' }}>Localisation</h3>
-                                <p style={{ color: 'var(--color-text-muted)', fontSize: '0.78rem' }}>Métropole Lilloise</p>
+                        <div className="about-status-wrap">
+                            <div
+                                data-testid="availability-badge"
+                                className="availability-badge"
+                            >
+                                <span
+                                    data-testid="led-indicator"
+                                    className="ios-led-dot"
+                                    style={{
+                                        backgroundColor: config.ledColor,
+                                        boxShadow: config.glow,
+                                    }}
+                                />
+                                <span className="availability-label">
+                                    {availability.label}
+                                </span>
                             </div>
-                            <div style={{
-                                padding: '1rem 0.8rem',
-                                background: 'rgba(10, 10, 10, 0.8)',
-                                borderRadius: '8px',
-                                border: '1px solid #333',
-                                textAlign: 'center',
-                                backdropFilter: 'blur(5px)'
-                            }}>
-                                <Car size={26} color="var(--color-primary)" style={{ marginBottom: '0.4rem' }} />
-                                <h3 style={{ fontSize: '0.95rem', marginBottom: '0.15rem' }}>Mobilité</h3>
-                                <p style={{ color: 'var(--color-text-muted)', fontSize: '0.78rem' }}>Permis B — Véhiculé</p>
+                        </div>
+
+                        <div className="logistics-grid">
+                            <div className="logistics-card">
+                                <MapPin size={20} color="var(--color-primary)" />
+                                <h3>Localisation</h3>
+                                <p>{personalInfo.location}</p>
+                            </div>
+                            <div className="logistics-card">
+                                <Car size={20} color="var(--color-primary)" />
+                                <h3>Mobilité</h3>
+                                <p>{personalInfo.mobility}</p>
                             </div>
                         </div>
                     </div>
 
-                    {/* Colonne Droite : Biographie, piliers techniques & loisirs */}
-                    <div>
-                        <p style={{ fontSize: '1.1rem', marginBottom: '1.5rem', color: 'var(--color-text-muted)', lineHeight: '1.7' }}>
-                            Développeur Backend Senior de {age} ans, fort d'une solide expertise en développement backend et architectures distribuées. Principalement axé sur l'écosystème <strong style={{ color: 'var(--color-accent)' }}>Java (versions 8, 11, 17, 21, 25)</strong> et Spring Boot 3 & 4, je maîtrise également d'autres langages backend tels que <strong style={{ color: 'var(--color-primary)' }}>PHP (Symfony), Node.js et Python</strong>.
+                    {/* Colonne Droite : Conception, Architecture & Delivery Full-Stack */}
+                    <div className="about-bio">
+                        <p>
+                            Développeur Senior Full-Stack Freelance de {age} ans, fort de <strong>10 ans d&apos;expérience</strong> au cœur de l&apos;écosystème tech des Hauts-de-France (Retail, Logistique WMS, Document Management, Secteur Public). Mon approche privilégie la <strong>conception applicative</strong>, l&apos;<strong>architecture distribuée</strong> (DDD, Microservices, API REST, flux événementiels) et la livraison de bout en bout — du socle <strong>Java (8 → 25) / Spring Boot 3 &amp; 4</strong> aux interfaces <strong>Vue.js / React</strong>, jusqu&apos;à la mise en production sur GCP et Docker.
                         </p>
-                        <p style={{ fontSize: '1.1rem', marginBottom: '1.5rem', color: 'var(--color-text-muted)', lineHeight: '1.7' }}>
-                            Spécialisé dans la conception d'API RESTful résilientes à fort volume, l'écosystème <strong style={{ color: 'var(--color-accent)' }}>Microservices</strong>, l'optimisation des bases de données (Oracle, PostgreSQL, Redis) et le déploiement continu sur GCP et Docker. J'interviens de la phase d'audit et de conception jusqu'à la mise en production.
+                        <p>
+                            Aujourd&apos;hui, la valeur d&apos;un ingénieur senior ne réside plus dans l&apos;écriture manuelle de code répétitif — que je délègue quotidiennement aux outils et agents IA depuis ma mission chez <strong>Leroy Merlin</strong> — mais dans la <strong>pertinence des choix d&apos;architecture</strong>, la compréhension fine du domaine métier, la maîtrise de la dette technique et la fiabilité en production.
                         </p>
 
-                        {/* Cartes piliers techniques */}
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginTop: '1.5rem' }}>
-                            <div style={{
-                                padding: '1.25rem',
-                                background: 'rgba(10, 10, 10, 0.8)',
-                                borderRadius: '8px',
-                                border: '1px solid #333',
-                                textAlign: 'center',
-                                backdropFilter: 'blur(5px)'
-                            }}>
-                                <Server size={28} color="var(--color-primary)" style={{ marginBottom: '0.4rem' }} />
-                                <h3 style={{ fontSize: '1rem', marginBottom: '0.2rem' }}>Backend</h3>
-                                <p style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem' }}>Java, PHP, Node.js, Python</p>
+                        <div className="pillars-grid">
+                            <div className="pillar-card">
+                                <Compass size={21} color="var(--color-primary)" />
+                                <h3>Architecture &amp; Conception</h3>
+                                <p>DDD, Microservices &amp; modélisation de systèmes critiques</p>
                             </div>
-                            <div style={{
-                                padding: '1.25rem',
-                                background: 'rgba(10, 10, 10, 0.8)',
-                                borderRadius: '8px',
-                                border: '1px solid #333',
-                                textAlign: 'center',
-                                backdropFilter: 'blur(5px)'
-                            }}>
-                                <Code size={28} color="var(--color-primary)" style={{ marginBottom: '0.4rem' }} />
-                                <h3 style={{ fontSize: '1rem', marginBottom: '0.2rem' }}>Code Propre</h3>
-                                <p style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem' }}>Maintenable & Résilient</p>
+                            <div className="pillar-card">
+                                <Layers size={21} color="var(--color-primary)" />
+                                <h3>Delivery Full-Stack</h3>
+                                <p>Java / Spring Boot, Vue.js, React &amp; Cloud GCP</p>
+                            </div>
+                            <div className="pillar-card">
+                                <ShieldCheck size={21} color="var(--color-primary)" />
+                                <h3>Qualité &amp; Fiabilité</h3>
+                                <p>Workflows IA maîtrisés, tests, sécurité &amp; observabilité</p>
                             </div>
                         </div>
 
-                        {/* Block Loisirs */}
-                        <div style={{
-                            marginTop: '1.5rem',
-                            padding: '1.25rem 1.5rem',
-                            background: 'rgba(10, 10, 10, 0.8)',
-                            borderRadius: '8px',
-                            border: '1px solid #333',
-                            backdropFilter: 'blur(5px)'
-                        }}>
-                            <h3 style={{
-                                fontSize: '1rem',
-                                marginBottom: '1rem',
-                                color: 'white',
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '0.5rem'
-                            }}>
-                                <Heart size={20} color="var(--color-primary)" />
-                                <span>Loisirs & Centres d'intérêt</span>
+                        <div className="hobbies-panel">
+                            <h3 className="hobbies-heading">
+                                <Heart size={18} color="var(--color-primary)" />
+                                <span>Loisirs &amp; Centres d&apos;intérêt</span>
                             </h3>
-                            <div style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
-                                gap: '0.8rem'
-                            }}>
+                            <div className="hobbies-grid">
                                 {hobbies.map((hobby) => {
                                     const Icon = hobbyIconMap[hobby.icon] || Heart;
                                     return (
                                         <div
                                             key={hobby.id}
                                             data-testid={`hobby-card-${hobby.id}`}
-                                            style={{
-                                                display: 'flex',
-                                                alignItems: 'center',
-                                                gap: '0.75rem',
-                                                padding: '0.6rem 0.8rem',
-                                                background: 'rgba(255, 255, 255, 0.03)',
-                                                borderRadius: '6px',
-                                                border: '1px solid rgba(255, 255, 255, 0.06)',
-                                                transition: 'all 0.3s ease',
-                                                cursor: 'default'
-                                            }}
-                                            onMouseEnter={(e) => {
-                                                e.currentTarget.style.transform = 'translateY(-2px)';
-                                                e.currentTarget.style.borderColor = 'rgba(59, 130, 246, 0.4)';
-                                                e.currentTarget.style.background = 'rgba(59, 130, 246, 0.08)';
-                                            }}
-                                            onMouseLeave={(e) => {
-                                                e.currentTarget.style.transform = 'translateY(0)';
-                                                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.06)';
-                                                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)';
-                                            }}
+                                            className="hobby-card"
                                         >
-                                            <div style={{
-                                                display: 'flex',
-                                                alignItems: 'center',
-                                                justifyContent: 'center',
-                                                width: '34px',
-                                                height: '34px',
-                                                borderRadius: '50%',
-                                                background: 'rgba(59, 130, 246, 0.15)',
-                                                color: 'var(--color-accent)',
-                                                flexShrink: 0
-                                            }}>
-                                                <Icon size={18} color="var(--color-accent)" />
+                                            <div className="hobby-icon">
+                                                <Icon size={17} />
                                             </div>
-                                            <div>
-                                                <div style={{ fontSize: '0.95rem', fontWeight: '600', color: 'white' }}>{hobby.name}</div>
-                                            </div>
+                                            <span className="hobby-name">{hobby.name}</span>
                                         </div>
                                     );
                                 })}
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
@@ -285,6 +142,3 @@ const About = () => {
 };
 
 export default About;
-
-
-

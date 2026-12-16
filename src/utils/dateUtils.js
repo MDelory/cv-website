@@ -112,4 +112,12 @@ export const getAvailabilityStatus = (experiences = [], currentDate = new Date()
   };
 };
 
+export const isMissionOngoing = (experience, currentDate = new Date()) => {
+  if (!experience) return false;
+  if (!experience.endDate) return true;
+  const endDateObj = parseLocalDate(experience.endDate);
+  const nowObj = parseLocalDate(currentDate) || new Date();
+  return Boolean(endDateObj && endDateObj > nowObj);
+};
+
 

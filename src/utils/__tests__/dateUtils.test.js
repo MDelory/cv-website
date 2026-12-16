@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { calculateAge, calculateDuration, getAvailabilityStatus, sortByStartDateDesc } from '../dateUtils';
+import { calculateAge, calculateDuration, getAvailabilityStatus, sortByStartDateDesc, isMissionOngoing } from '../dateUtils';
 
 describe('dateUtils', () => {
   describe('calculateAge', () => {
@@ -158,6 +158,28 @@ describe('dateUtils', () => {
       const copy = [...items];
       sortByStartDateDesc(items);
       expect(items).toEqual(copy);
+    });
+  });
+
+  describe('isMissionOngoing', () => {
+    const fixedNow = new Date('2026-08-03T12:00:00Z');
+
+    it('returns false when experience is null or undefined', () => {
+      expect(isMissionOngoing(null, fixedNow)).toBe(false);
+      expect(isMissionOngoing(undefined, fixedNow)).toBe(false);
+    });
+
+    it('returns true when endDate is empty or null', () => {
+      expect(isMissionOngoing({ startDate: '2026-01-01', endDate: '' }, fixedNow)).toBe(true);
+      expect(isMissionOngoing({ startDate: '2026-01-01', endDate: null }, fixedNow)).toBe(true);
+    });
+
+    it('returns true when endDate is in the future', () => {
+      expect(isMissionOngoing({ startDate: '2026-01-01', endDate: '2026-12-31' }, fixedNow)).toBe(true);
+    });
+
+    it('returns false when endDate is in the past', () => {
+      expect(isMissionOngoing({ startDate: '2024-01-01', endDate: '2026-06-30' }, fixedNow)).toBe(false);
     });
   });
 });

@@ -3,7 +3,7 @@ import { calculateAge, sortByStartDateDesc } from '../utils/dateUtils';
 export const personalInfo = {
     firstName: 'Martin',
     lastName: 'Delory',
-    title: 'Développeur Senior Backend Java & Microservices',
+    title: 'Développeur Senior Full-Stack — Conception, Architecture & Delivery',
     email: 'delorymartin@gmail.com',
     location: 'Métropole Lilloise',
     mobility: 'Permis B — Véhiculé',
@@ -14,56 +14,108 @@ export const personalInfo = {
 
 export const getAge = () => calculateAge(personalInfo.birthDate);
 
+export const heroHighlights = [
+    {
+        id: 'experience',
+        value: '10 ans',
+        label: 'Conception & évolution de systèmes métier critiques',
+    },
+    {
+        id: 'architecture',
+        value: 'Architecture',
+        label: 'DDD, Microservices, flux événementiels (Kafka / GCP)',
+    },
+    {
+        id: 'fullstack',
+        value: 'Full-Stack',
+        label: 'Java 8 → 25 · Spring Boot 3 & 4 · Vue.js / React',
+    },
+    {
+        id: 'delivery',
+        value: 'Delivery maîtrisé',
+        label: 'Exécution accélérée par l’IA, qualité & fiabilité prod',
+    },
+];
+
 export const profileSummary = {
     short: (age) =>
-        `Développeur Senior Backend, âgé de ${age} ans, avec 10 ans d’expérience en développement logiciel. Spécialisé en Java / Spring Boot, API REST et architectures Microservices, j’interviens sur la conception, l’évolution et l’optimisation de services backend dans des environnements métier critiques et à fort volume. Expérience en GCP, Docker, CI/CD et bases de données SQL, avec une attention particulière portée à la qualité, la performance et la fiabilité des applications.`,
+        `Développeur Senior Full-Stack Freelance, âgé de ${age} ans, avec 10 ans d’expérience dans les Hauts-de-France. J’interviens avant tout sur la conception, l’architecture distribuée et le delivery de bout en bout (Java / Spring Boot, Vue.js / React, GCP), en m’appuyant au quotidien sur l’IA pour accélérer l’exécution tout en garantissant la qualité, la sécurité et la pérennité des systèmes.`,
 
     full: (age) =>
-        `Développeur Senior Backend, âgé de ${age} ans, avec 10 ans d’expérience en développement logiciel, dont plus de 5 ans en Java / Spring Boot. Spécialisé dans la conception et l’évolution d’API REST et d’architectures Microservices, j’interviens sur des systèmes métier critiques et à fort volume, de la conception jusqu’au déploiement et au maintien en condition opérationnelle. Expérience de Java 8 à 25, Spring Boot 3 & 4, GCP, Docker, CI/CD et des bases de données Oracle / PostgreSQL / Redis. Habitué aux problématiques de qualité logicielle, de performance, de résilience, d’observabilité et de modernisation applicative, avec une approche orientée Clean Code, DDD et tests automatisés.`
+        `Développeur Senior Full-Stack Freelance, âgé de ${age} ans, avec 10 ans d’expérience sur des systèmes métier critiques à fort volume (Retail, Logistique WMS, Document Management, Secteur Public). Mon intervention se concentre sur la conception applicative, l’architecture distribuée (DDD, Microservices, API REST, flux événementiels) et le delivery end-to-end — du socle Java (8 à 25, Spring Boot 3 & 4) aux interfaces Vue.js / React et au déploiement GCP / Docker. En déléguant au quotidien l’implémentation répétitive aux outils et agents IA depuis ma mission chez Leroy Merlin, je concentre mon expérience senior sur les choix d’architecture, la modélisation métier, la performance SQL (Oracle / PostgreSQL / Redis), l’observabilité et la fiabilité en production.`
 };
 
 export const skillCategories = [
     {
-        id: 'backend',
-        title: 'Backend & Architecture',
-        pdfLabel: 'BACKEND & ARCHITECTURE',
+        id: 'fullstack',
+        title: 'Architecture & Full-Stack',
+        pdfLabel: 'ARCHITECTURE & FULL-STACK',
+        pdfKeywords: [
+            'Conception applicative', 'DDD', 'Architecture distribuée', 'Microservices', 'API REST',
+            'Java 8 à 25', 'Spring Boot 3 & 4', 'Vue.js', 'React', 'JavaScript / TypeScript',
+            'HTML5 / CSS3', 'Clean Code', 'Tests (JUnit, Mockito, TDD, Vitest)', 'PHP / Symfony', 'Apache Velocity'
+        ],
         skills: [
-            'Java 8 → 25',
-            'Spring Boot 3 & 4 · Spring Framework',
-            'Microservices & API REST',
-            'Architecture distribuée & conception de services',
-            'Clean Code · DDD · Design Patterns',
-            'Tests automatisés · JUnit · Mockito · TDD',
-            'Apache Velocity (via Manhattan Proactive)'
+            'Conception applicative · DDD · Architecture distribuée',
+            'Java 8 → 25 · Spring Boot 3 & 4 · Spring Framework',
+            'Vue.js · React · JavaScript / TypeScript · HTML5 / CSS3',
+            'Microservices · API REST · Architectures événementielles',
+            'Clean Code · Design Patterns · Tests (JUnit, Mockito, TDD, Vitest)',
+            'PHP / Symfony · Apache Velocity (Manhattan Proactive)'
         ]
     },
     {
         id: 'database',
         title: 'Données & Performance',
         pdfLabel: 'DONNÉES & PERFORMANCE',
+        pdfKeywords: [
+            'PostgreSQL', 'Oracle', 'Redis (cache distribué)', 'MySQL / MariaDB',
+            'Liquibase', 'Modélisation de données métier', 'Optimisation SQL & indexation'
+        ],
         skills: [
             'PostgreSQL · Oracle',
             'Redis · Cache distribué',
             'MySQL / MariaDB',
-            'Liquibase',
-            'Modélisation de données',
-            'Optimisation SQL & performances',
+            'Liquibase · Versioning & migrations de schémas',
+            'Modélisation de données métier',
+            'Optimisation SQL, indexation & performances',
         ]
     },
     {
         id: 'devops',
         title: 'Cloud, DevOps & Production',
         pdfLabel: 'CLOUD, DEVOPS & PRODUCTION',
+        pdfKeywords: [
+            'GCP (Cloud Run, GKE, Pub/Sub, IAM, Storage, Secret Manager)', 'Docker',
+            'Kafka', 'Debezium', 'CI/CD', 'GitHub Actions', 'Datadog', 'Dynatrace',
+            'Sonar', 'OAuth2 / JWT', 'Agile / Scrum', 'MCO / Support N3'
+        ],
         skills: [
-            'GCP — Cloud Run · GKE · Pub/Sub',
-            'GCP — IAM · Cloud Storage · Secret Manager',
-            'Docker',
-            'Kafka',
+            'GCP — Cloud Run · GKE · Pub/Sub · IAM · Storage · Secret Manager',
+            'Docker · Kafka · Debezium',
             'CI/CD · GitHub Actions',
-            'Datadog · Dynatrace · Supervision',
-            'Sonar · Qualité & analyse statique',
-            'OAuth2 · JWT · Sécurité API',
-            'Agile / Scrum · MCO · Support N3',
+            'Datadog · Dynatrace · Observabilité & supervision',
+            'Sonar · Qualité logicielle & analyse statique',
+            'OAuth2 · JWT · Sécurité API · Agile / Scrum · MCO / N3',
+        ]
+    },
+    {
+        id: 'ai',
+        title: 'IA & Ingénierie Augmentée',
+        pdfLabel: 'IA & INGÉNIERIE AUGMENTÉE',
+        badge: 'Pratique quotidienne',
+        pdfKeywords: [
+            'Agents de code & copilotes IA (usage quotidien depuis Leroy Merlin)',
+            'Context & Prompt Engineering', 'Protocoles MCP',
+            'Génération de tests & refactoring assistés', 'Revue critique senior (sécurité, qualité, dette)'
+        ],
+        skills: [
+            'Orchestration d’agents de code & copilotes au quotidien (depuis Leroy Merlin)',
+            'Context & Prompt Engineering orienté spécifications et architecture',
+            'Délégation maîtrisée de l’implémentation, des tests et du refactoring',
+            'Protocoles MCP & automatisation de workflows d’ingénierie',
+            'Revue critique senior : audit sécurité, dette technique & maintenabilité',
+            'Prototypage fonctionnel rapide & documentation technique vivante'
         ]
     }
 ];
@@ -71,22 +123,21 @@ export const skillCategories = [
 export const experiences = sortByStartDateDesc([
     {
         id: 'leroymerlin',
-        title: 'Développeur Full Stack Senior',
+        title: 'Développeur Full-Stack Senior',
         company: 'Portage salarial',
         client: 'Leroy Merlin',
         startDate: '2026-10-01',
         endDate: '',
         description:
-            "Équipe WMS Platform — Périmètre logistique de migration des systèmes de gestion d'entrepôt vers une solution SaaS mutualisée.",
+            "Équipe WMS Platform — Conception et migration des systèmes de gestion d'entrepôt vers une solution SaaS mutualisée (trajectoire de 50 entrepôts cross-BU et multi-pays à horizon 5–6 ans), sur un périmètre Full-Stack à forts enjeux de résilience et de performance.",
         envTechnique:
-            'Java 25 · Spring Boot 4 · Microservices · REST · Kafka · WMS Manhattan · GCP (GKE / Pub/Sub) · Docker · PostgreSQL · Liquibase · Vue.js · CI/CD · Sonar · Datadog · Debezium',
+            'Java 25 · Spring Boot 4 · Vue.js · Microservices · REST · Kafka · WMS Manhattan · GCP (GKE / Pub/Sub) · Docker · PostgreSQL · Liquibase · Workflows IA & MCP · CI/CD · Sonar · Datadog · Debezium',
         bullets: [
-            "Conception et développement d'une plateforme de flux backend pour la gestion d'entrepôts (WMS).",
-            "Développement et maintien d'une plateforme front-end de monitoring (Vue.js).",
-            "Déploiement et exploitation de microservices sur GCP (GKE) avec conteneurisation Docker et gestion événementielle (Kafka / Pub/Sub).",
+            "Conception et architecture Full-Stack d'une plateforme de flux backend Java 25 / Spring Boot 4 (WMS) et de son interface front-end de monitoring en Vue.js, dimensionnée pour une montée en charge vers 50 entrepôts multi-BU et internationaux.",
+            "Mise en place d'une architecture événementielle sur GCP (GKE, Kafka, Pub/Sub, Debezium) avec conteneurisation Docker et suivi de performance Datadog.",
+            "Intégration quotidienne d'agents et d'outils IA dans le cycle de livraison (génération de code/tests, revues, documentation) afin de concentrer l'effort sur le cadrage, l'architecture et la fiabilité.",
             "Conception de packs d'extension pour la solution Manhattan (Manhattan Proactive).",
-            "Optimisation des accès aux données PostgreSQL (requêtes, indexation) et suivi des performances via Datadog.",
-            "Industrialisation des livraisons via pipelines CI/CD et contrôles Sonar."
+            "Optimisation des accès PostgreSQL (modélisation, requêtes, indexation) et industrialisation des pipelines CI/CD avec contrôles Sonar."
         ]
     },
     {
@@ -97,11 +148,11 @@ export const experiences = sortByStartDateDesc([
         startDate: '2024-02-11',
         endDate: '2026-09-11',
         description:
-            "Équipe BackOffice Web — Périmètre financier de la commande (paiement, fidélité, chiffre d'affaires, certification de factures) au sein d'un écosystème Microservices Retail à fort trafic.",
+            "Équipe BackOffice Web — Périmètre financier de la commande (paiement, fidélité, chiffre d'affaires, certification de factures) couvrant l'ensemble des clients Web multi-pays (plusieurs centaines de milliers de commandes annuelles) au sein d'un écosystème Microservices Retail.",
         envTechnique:
             'Java 17 & 21 · Spring Boot 3 & 4 · Microservices · REST · GCP (Cloud Run / GKE / Pub/Sub / IAM / Secret Manager) · Docker · Oracle · PostgreSQL · CI/CD · Sonar · Datadog · Dynatrace · Talend',
         bullets: [
-            "Conception et développement d'API REST backend pour des services stratégiques (paiement, fidélité, facturation).",
+            "Conception et développement d'API REST backend pour des services stratégiques (paiement, fidélité, facturation) traitant plusieurs centaines de milliers de commandes Web annuelles à l'international.",
             "Déploiement et exploitation de microservices sur GCP (Cloud Run, GKE, Pub/Sub) avec conteneurisation Docker.",
             "Optimisation des accès aux données Oracle/PostgreSQL (requêtes, indexation) et suivi des performances via Datadog & Dynatrace.",
             "Industrialisation des livraisons via pipelines CI/CD, contrôles Sonar et flux SI avec Talend."
